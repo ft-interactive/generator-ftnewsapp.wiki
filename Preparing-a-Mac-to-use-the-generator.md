@@ -30,16 +30,18 @@ git config --global user.email "$GIT_AUTHOR_EMAIL"
 git config --global credential.helper osxkeychain
 ```
 
-5. Run this command (make sure you're in `~/dotfiles` first) to sync them to your home directory:
+Now run this command (make sure you're in `~/code/dotfiles` first) to sync them to your home directory:
 
 ```sh
 $ ./bootstrap.sh
 ```
 
+You can go to `~/code/dotfiles` and re-run that command to resync them whenever you've edited the dotfiles.
+
 
 # 3. Install Homebrew
 
-This gives you the `brew` command, which is useful for installing lots of things easily.
+This gives you the `brew` command, which is useful for installing lots of thingss.
 
 Visit [brew.sh](http://brew.sh/) for installation instructions.
 
