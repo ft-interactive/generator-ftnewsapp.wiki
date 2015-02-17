@@ -1,13 +1,13 @@
 > This document is a work in progress!
 
-# 1. Install some applications
+# Install important apps
 
 - [iTerm](http://iterm2.com/) – a slightly nicer alternative to the built-in Terminal app.
 - A good text editor – either [Sublime Text](http://www.sublimetext.com/3) or [Atom](https://atom.io/)
 
-# 2. Set up your dotfiles
+# Set up your dotfiles
 
-Dotfiles are files in your home directory that begin with a dot, like `.bashrc` and `.gitconfig`. They configure various developer apps on your system.
+Dotfiles are files in your home directory that begin with a dot, like `.bashrc` and `.gitconfig`. Setting them up properly will make your life a lot easier.
 
 1. Open iTerm and navigate to your code directory: `cd ~/code`
   - you can use any other directory if you want.
@@ -36,19 +36,42 @@ Now run this command (make sure you're in `~/code/dotfiles` first) to sync them 
 $ ./bootstrap.sh
 ```
 
-You can go to `~/code/dotfiles` and re-run that command to resync them whenever you've edited the dotfiles.
+Whenever you need to resync your dotfiles, just re-run that bootstrap script.
 
+# Install Homebrew
 
-# 3. Install Homebrew
-
-This gives you the `brew` command, which is useful for installing lots of thingss.
+This gives you the `brew` command, which is useful for installing lots of things.
 
 Visit [brew.sh](http://brew.sh/) for installation instructions.
 
-# 4. Install Node
+Run `brew doctor` after installing to see if everything is OK. Don't panic if it complains about stuff.
 
-1. `brew install node`
+# Install Fasd
+
+[Fasd](https://github.com/clvv/fasd) gets you the very useful `z` command (and some others).
+
+1. First install it with brew: `brew install fasd`
+2. Open your dotfiles (`s ~/code/dotfiles`), and add `eval "$(fasd --init auto)"` to your `.bash_profile`.
+3. Resync your dotfiles (see above).
+
+# Install Node
+
+First install a basic Node from brew, to `brew install node`
 
 > Note: if you want to not have to use `sudo` when installing an NPM module globally, you'll need to TODO
 
 2. Install [n](https://github.com/tj/n), a tool for switching between different versions of Node: `npm i --global n` (you might need `sudo`)
+
+# Set up Ruby stuff
+
+## Install rvm
+
+If you're happy with the old version of Ruby that comes with OS X (try `ruby -v`), then you can skip installing rvm.
+
+1. Install [rvm](https://rvm.io/)
+2. Check: the rvm installer might have added something to your `.bash_profile` or your `.bashrc` (in your home directory). If so, this will get overwritten next time you resync your dotfiles. So copy the relevant line(s) over to the original file in `~/code/dotfiles`, then resync them.
+3. Use rvm to install the latest stable Ruby.
+
+## Install Sass
+
+Just do `gem install sass`. (You might need `sudo` if you're not using Ruby via rvm.)
