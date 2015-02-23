@@ -3,7 +3,8 @@
 # Install important apps
 
 - [iTerm](http://iterm2.com/) – a slightly nicer alternative to the built-in Terminal app.
-- A good text editor – either [Sublime Text](http://www.sublimetext.com/3) or [Atom](https://atom.io/)
+- A good text editor – either [Sublime Text 3](http://www.sublimetext.com/3) or [Atom](https://atom.io/)
+  - Also [install Package Control](https://packagecontrol.io/installation) and use that to install whatever ST3 packages you want (Emmet etc.)
 
 # Set up your dotfiles
 
@@ -54,15 +55,17 @@ Run `brew doctor` after installing to see if everything is OK. Don't panic if it
 2. Open your dotfiles (`s ~/code/dotfiles`), and add `eval "$(fasd --init auto)"` to your `.bash_profile`.
 3. Resync your dotfiles (see above).
 
-# Install Node
+# Set up Node Node
 
-First install a basic Node from brew, to `brew install node`
-
-> Note: if you want to not have to use `sudo` when installing an NPM module globally, you'll need to TODO
+First install any old version of Node using brew (`brew install node`) or downloaded from [website](http://nodejs.org/).
 
 2. Install [n](https://github.com/tj/n), a tool for switching between different versions of Node: `npm i --global n` (you might need `sudo`)
 
-# Set up Ruby stuff
+3. Use `n` to install a few versions of Node (e.g. `n 0.10 && n 0.11.13 && n 0.12`)
+
+4. Globally install some important Node modules (you might need to add sudo): `npm install --global gulp grunt-cli yo bower generator-ftnewsapp`
+
+# Set up Ruby and Sass
 
 ## Install rvm
 
