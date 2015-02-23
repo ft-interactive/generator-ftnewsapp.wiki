@@ -4,7 +4,7 @@
 
 - [iTerm](http://iterm2.com/) – a slightly nicer alternative to the built-in Terminal app.
 - A good text editor – either [Sublime Text 3](http://www.sublimetext.com/3) or [Atom](https://atom.io/)
-  - Also [install Package Control](https://packagecontrol.io/installation) and use that to install whatever ST3 packages you want (Emmet etc.)
+  - If you choose Sublime Text, also [install Package Control](https://packagecontrol.io/installation) into it, and use that to install any ST3 packages you want (Emmet etc.)
 
 # Set up your dotfiles
 
