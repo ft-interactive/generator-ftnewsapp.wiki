@@ -67,7 +67,7 @@ Run `brew doctor` after installing to see if everything is OK. Don't panic if it
 
 # Install Fasd
 
-[Fasd](https://github.com/clvv/fasd) gets you the very useful `z` command (and some others).
+[Fasd](https://github.com/clvv/fasd) gets you the very useful `z` command (and some others that you probably won't use). `z` is like `cd` but with search capabilities. It knows which directories you use most often (and most recently) and guesses what you meant. For example, if you type `z coolproj` it might take you to `~/code/new-stuff/my-cool-project`.
 
 1. First install it with brew: `brew install fasd`
 2. Open your dotfiles (`s ~/code/dotfiles`), and add `eval "$(fasd --init auto)"` to your `.bash_profile`.
