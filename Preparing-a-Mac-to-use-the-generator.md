@@ -8,17 +8,21 @@
 
 # Set up your dotfiles
 
-Dotfiles are files in your home directory that begin with a dot, like `.bashrc` and `.gitconfig`. Setting them up properly will make your life a lot easier.
+Dotfiles are files that live in the root of your home directory that begin with a dot, like `.bashrc` and `.gitconfig`. Setting them up nicely will make life in the terminal much easier.
 
-1. Open iTerm and navigate to your code directory: `cd ~/code`
+The technique here involves having a dotfiles **repo** (useful because you can track changes with git) and periodically 'syncing' the files to your home directory (where they actually have an effect on your system).
+
+1. Open iTerm and and run this to make hidden files visible on your system: `defaults write com.apple.finder AppleShowAllFiles YES`
+
+2. Navigate to your code directory: `cd ~/code`
   - you can use any other directory if you want.
   - if it doesn't exist, you may need to create it first: `mkdir ~/code` (and then `cd` into it)
 
-2. Clone this popular [dotfiles repo](https://github.com/mathiasbynens/dotfiles): `git clone https://github.com/mathiasbynens/dotfiles`
+3. Clone this popular [dotfiles repo](https://github.com/mathiasbynens/dotfiles): `git clone https://github.com/mathiasbynens/dotfiles`
 
-3. Open this folder in your editor.
+4. Open this folder in your editor.
 
-4. Add a new file called `.extra` and put this in it (change the name and email address to your own):
+5. Add a new file called `.extra` and put this in it (change the name and email address to your own):
 
 ```
 # Configure git
@@ -29,6 +33,7 @@ GIT_AUTHOR_EMAIL="joe@bloggs.com"
 GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 git config --global user.email "$GIT_AUTHOR_EMAIL"
 git config --global credential.helper osxkeychain
+git config --global url."https://".insteadOf git://
 ```
 
 Now run this command (make sure you're in `~/code/dotfiles` first) to sync them to your home directory:
@@ -38,6 +43,19 @@ $ ./bootstrap.sh
 ```
 
 Whenever you need to resync your dotfiles, just re-run that bootstrap script.
+
+### What you can now do
+
+Your terminal **prompt** should be much more readable and useful, telling you things like your current directory (and git branch if applicable), so it's easier to avoid mistakes.
+
+You also have many new shortcut commands, including:
+
+- `mkd some-directory` – like doing `mkdir some-directory` and then `cd some-directory` in one go
+- `o` – open the current directory in the Finder.
+- `cdf` – change into whatever directory you've currently got open in the Finder
+- `server` – launch a simple localhost server for the current directory, and open it in your browser.
+
+Look in the `.functions` and `.aliases` files for more.
 
 # Install Homebrew
 
@@ -55,21 +73,21 @@ Run `brew doctor` after installing to see if everything is OK. Don't panic if it
 2. Open your dotfiles (`s ~/code/dotfiles`), and add `eval "$(fasd --init auto)"` to your `.bash_profile`.
 3. Resync your dotfiles (see above).
 
-# Set up Node Node
+# Set up Node
 
-First install any old version of Node using brew (`brew install node`) or downloaded from [website](http://nodejs.org/).
+First, if you haven't got Node (try `node -v`), just install any old version of Node using brew (`brew install node`) or downloaded from [website](http://nodejs.org/). (This is just so we can get the `npm` command.)
 
 2. Install [n](https://github.com/tj/n), a tool for switching between different versions of Node: `npm i --global n` (you might need `sudo`)
 
 3. Use `n` to install a few versions of Node (e.g. `n 0.10 && n 0.11.13 && n 0.12`)
 
-4. Globally install some important Node modules (you might need to add sudo): `npm install --global gulp grunt-cli yo bower generator-ftnewsapp`
+4. Globally install some Node modules that we use in IG (you might need to add sudo): `npm install --global gulp grunt-cli yo bower generator-ftnewsapp`
 
 # Set up Ruby and Sass
 
-## Install rvm
+## Install rvm (optional)
 
-If you're happy with the old version of Ruby that comes with OS X (try `ruby -v`), then you can skip installing rvm.
+> If you're happy with the old version of Ruby that comes with OS X (try `ruby -v`), then you can skip this step.
 
 1. Install [rvm](https://rvm.io/)
 2. Check: the rvm installer might have added something to your `.bash_profile` or your `.bashrc` (in your home directory). If so, this will get overwritten next time you resync your dotfiles. So copy the relevant line(s) over to the original file in `~/code/dotfiles`, then resync them.
