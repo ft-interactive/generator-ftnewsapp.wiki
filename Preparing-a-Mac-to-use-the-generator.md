@@ -59,9 +59,9 @@ Look in the `.functions` and `.aliases` files for more.
 
 # Install Homebrew
 
-This gives you the `brew` command, which is useful for installing lots of things.
+This gives you the `brew` command, which is an OS X package manager. It's a popular way to install many development tools.
 
-Visit [brew.sh](http://brew.sh/) for installation instructions.
+Visit [brew.sh](http://brew.sh/) for installation instructions (at the bottom).
 
 Run `brew doctor` after installing to see if everything is OK. Don't panic if it complains about stuff.
 
