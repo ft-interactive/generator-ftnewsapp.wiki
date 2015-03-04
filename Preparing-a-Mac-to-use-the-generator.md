@@ -6,6 +6,15 @@
 - A good text editor – either [Sublime Text 3](http://www.sublimetext.com/3) or [Atom](https://atom.io/)
   - If you choose Sublime Text, also [install Package Control](https://packagecontrol.io/installation) into it, and use that to install any ST3 packages you want (Emmet etc.)
 
+
+# Install Homebrew
+
+This gives you the `brew` command, which is an OS X package manager. It's a popular way to install many development tools.
+
+Visit [brew.sh](http://brew.sh/) for installation instructions (at the bottom).
+
+You can run `brew doctor` to see if everything is OK, but don't panic if it complains about stuff; it's just a guide to help debug problems you might be having. If you're not having problems then don't worry.
+
 # Set up your dotfiles
 
 Dotfiles are files that live in the root of your home directory that begin with a dot, like `.bashrc` and `.gitconfig`. Setting them up nicely will make life in the terminal much easier.
@@ -56,14 +65,6 @@ You also have many new shortcut commands, including:
 - `server` – launch a simple localhost server for the current directory, and open it in your browser.
 
 Look in the `.functions` and `.aliases` files for more.
-
-# Install Homebrew
-
-This gives you the `brew` command, which is an OS X package manager. It's a popular way to install many development tools.
-
-Visit [brew.sh](http://brew.sh/) for installation instructions (at the bottom).
-
-Run `brew doctor` after installing to see if everything is OK. Don't panic if it complains about stuff.
 
 # Install Fasd
 
