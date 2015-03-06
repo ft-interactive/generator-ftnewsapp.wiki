@@ -2,10 +2,10 @@
 
 # Install important apps
 
+- XCode – install this from the App Store. Then open it once, to accept the terms and conditions.
 - [iTerm](http://iterm2.com/) – a slightly nicer alternative to the built-in Terminal app.
 - A good text editor – either [Sublime Text 3](http://www.sublimetext.com/3) or [Atom](https://atom.io/)
   - If you choose Sublime Text, also [install Package Control](https://packagecontrol.io/installation) into it, and use that to install any ST3 packages you want (Emmet etc.)
-
 
 # Install Homebrew
 
