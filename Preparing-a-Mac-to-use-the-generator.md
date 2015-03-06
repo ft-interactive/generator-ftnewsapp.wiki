@@ -51,7 +51,9 @@ Now run this command (make sure you're in `~/code/dotfiles` first) to sync them 
 $ ./bootstrap.sh
 ```
 
-Whenever you need to resync your dotfiles, just re-run that bootstrap script.
+...then open a new terminal tab, and it should look more colourful.
+
+Whenever you need to resync your dotfiles, just re-run that bootstrap script and then open a new terminal tab again.
 
 ### What you can now do
 
