@@ -73,8 +73,25 @@ Look in the `.functions` and `.aliases` files for more.
 [Fasd](https://github.com/clvv/fasd) gets you the very useful `z` command (and some others that you probably won't use). `z` is like `cd` but with search capabilities. It knows which directories you use most often (and most recently) and guesses what you meant. For example, if you type `z coolproj` it might take you to `~/code/new-stuff/my-cool-project`.
 
 1. First install it with brew: `brew install fasd`
-2. Open your dotfiles (`s ~/code/dotfiles`), and add `eval "$(fasd --init auto)"` to your `.bash_profile`.
-3. Resync your dotfiles (see above).
+2. Open your dotfiles (`s ~/code/dotfiles`), and add the following to your `.extra`:
+
+```
+# set up Fasd commands (z and zz)
+fasd_cd() {
+  if [ $# -le 1 ]; then
+    fasd "$@"
+  else
+    local _fasd_ret="$(fasd -e 'printf %s' "$@")"
+    [ -z "$_fasd_ret" ] && return
+    [ -d "$_fasd_ret" ] && cd "$_fasd_ret" || printf %s\n "$_fasd_ret"
+  fi
+}
+alias z='fasd_cd -d'
+alias zz='fasd_cd -d -i'
+```
+
+Then resync your dotfiles (see above).
+
 
 # Set up Node
 
